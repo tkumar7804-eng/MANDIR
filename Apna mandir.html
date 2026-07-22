@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी</title>
+    <!-- बाहरी लाइब्रेरी: HTML2PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root { 
+            --primary: #ff6600; 
+            --dark: #b34700; 
+            --gold: #ffcc00;
+            --bg: #f5f7fb; 
+            --text: #2c3e50; 
+            --card-bg: #ffffff;
+            --blue-navy: #0f4c81;
+        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); margin: 0; padding: 0; color: var(--text); padding-bottom: 30px; }
+        .container { max-width: 550px; margin: auto; padding: 15px; box-sizing: border-box; }
+        
+        .logo-container { text-align: center; margin-bottom: 15px; }
+        .mandir-logo-img { width: 120px; height: 120px; object-fit: contain; border-radius: 50%; border: 3px solid var(--primary); box-shadow: 0 4px 12px rgba(211, 84, 0, 0.2); background: white; }
+        
+        #login-screen { display: block; text-align: center; padding-top: 20px; }
+        .login-card { 
+            background: var(--card-bg); 
+            padding: 25px 20px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+            border: 1px solid #eef2f5;
+            margin-top: 15px;
+        }
+        .login-card h2 { margin-top: 0; font-size: 20px; color: var(--dark); font-weight: bold; margin-bottom: 5px; line-height: 1.4; }
+        .login-card p { font-size: 13px; color: #7f8c8d; margin-bottom: 20px; font-weight: 600; }
+        
+        .form-group { margin-bottom: 12px; text-align: left; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 12px; color: #34495e; }
+        .form-control { width: 100%; padding: 10px 12px; border: 2px solid #eceff1; border-radius: 8px; box-sizing: border-box; font-size: 14px; background-color: #f8f9fa; color: var(--text); transition: all 0.3s; }
+        .form-control:focus { border-color: var(--primary); background-color: #fff; outline: none; box-shadow: 0 0 8px rgba(255, 102, 0, 0.15); }
+        .form-control[readonly] { background-color: #e9ecef; color: #495057; cursor: not-allowed; }
+
+        #dashboard, .view-screen { display: none; }
+        
+        .mandir-header { 
+            text-align: center; 
+            padding: 20px 15px; 
+            background: linear-gradient(135deg, var(--dark), var(--primary)); 
+            color: white;
+            border-radius: 0 0 20px 20px; 
+            box-shadow: 0 8px 20px rgba(211, 84, 0, 0.15); 
+            margin-bottom: 20px;
+            border-bottom: 4px solid var(--gold);
+            position: relative;
+        }
+        .mandir-header .mandir-logo-img { width: 70px; height: 70px; border: 2px solid var(--gold); margin-bottom: 8px; }
+        .mandir-title { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; text-shadow: 1px 2px 4px rgba(0,0,0,0.3); line-height: 1.3; }
+        .mandir-sub { font-size: 11px; color: var(--gold); font-weight: bold; margin-top: 4px; opacity: 0.9; }
+        
+        .btn-logout { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.3); color: white; border: none; padding: 5px 10px; font-size: 11px; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        
+        .main-white-box { background: white; padding: 18px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #edf2f7; }
+        .folder-list-container { display: flex; flex-direction: column; gap: 12px; }
+        .folder-list-card { 
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 16px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid #edf2f7;
+            transition: transform 0.2s;
+            text-align: left;
+        }
+        .folder-list-card:active { transform: scale(0.98); }
+        
+        .folder-icon-box { width: 44px; height: 44px; border-radius: 12px; background-color: #fff4eb; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-right: 14px; flex-shrink: 0; }
+        .kharch-type-card .folder-icon-box { background-color: #fef2f2; }
+        .idcard-type-card .folder-icon-box { background-color: #e0f2fe; }
+        .note-type-card .folder-icon-box { background-color: #f0fdf4; }
+        .pdf-type-card .folder-icon-box { background-color: #fae8ff; }
+        
+        .folder-info-box { flex-grow: 1; }
+        .folder-main-title { font-size: 16px; font-weight: 700; color: #1e293b; margin: 0; }
+        .folder-sub-desc { font-size: 11px; color: #718096; margin: 3px 0 0 0; font-weight: 500; }
+        .folder-arrow-right { color: #3182ce; font-size: 16px; font-weight: bold; margin-left: 8px; }
+
+        .view-screen { background: var(--card-bg); padding: 18px; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .total-badge { background: #e6fffa; color: #00875a; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 15px; margin: 12px 0; text-align: center; border: 1px solid #b2f5ea; }
+        .total-badge.expense-type { background: #fff5f5; color: #e53e3e; border-color: #fed7d7; }
+        
+        .table-responsive { overflow-x: auto; margin-top: 15px; border-radius: 10px; border: 1px solid #edf2f7; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; background: white; }
+        th, td { padding: 10px; border-bottom: 1px solid #edf2f7; white-space: nowrap; }
+        th { background: #f7fafc; color: #4a5568; font-weight: 700; }
+        
+        .btn-main { width: 100%; padding: 12px; background: linear-gradient(to right, var(--primary), var(--dark)); color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(211, 84, 0, 0.15); }
+        .btn-sm { padding: 5px 8px; background: #fff5f5; color: #e53935; border: 1px solid #ffcdd2; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .btn-bill { padding: 5px 8px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: bold; margin-right: 4px; }
+        .btn-back { background: #edf2f7; color: #4a5568; padding: 7px 12px; border: 1px solid #cbd5e0; border-radius: 8px; cursor: pointer; margin-bottom: 12px; font-weight: bold; font-size: 12px; }
+        .report-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .btn-action-report { border: none; padding: 10px; font-size: 12px; font-weight: bold; border-radius: 8px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; padding: 10px; box-sizing: border-box; }
+        .modal-content { background: white; width: 100%; max-width: 450px; padding: 18px; border-radius: 16px; text-align: center; position: relative; max-height: 90vh; overflow-y: auto; }
+        .receipt-card-view { border: 3px double var(--dark); padding: 14px; border-radius: 12px; background: #fffdf9; text-align: center; margin-bottom: 12px; }
+        .rc-title { font-size: 16px; font-weight: bold; color: var(--dark); margin: 4px 0; }
+        .rc-sub { font-size: 11px; color: #555; margin-bottom: 8px; font-weight: bold; }
+        .rc-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; border-bottom: 1px dashed #ccc; padding-bottom: 6px; margin-bottom: 10px; }
+        .rc-body { text-align: left; font-size: 13px; line-height: 1.6; color: #333; margin-bottom: 12px; }
+        .rc-body span { font-weight: bold; border-bottom: 1px dotted #000; color: #000; }
+        .rc-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .rc-amt-box { border: 2px solid var(--dark); background: #fff4eb; font-size: 15px; font-weight: bold; padding: 5px 12px; border-radius: 6px; color: var(--dark); }
+        .rc-sign { font-size: 10px; border-top: 1px solid #333; width: 100px; padding-top: 3px; font-weight: bold; }
+
+        .id-card-render-holder { display: none; margin-top: 15px; text-align: center; }
+        .premium-vertical-id { width: 300px; background: #fff; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); margin: auto; overflow: hidden; border: 1px solid #e2e8f0; position: relative; padding-bottom: 12px; }
+        .id-top-banner { background: linear-gradient(135deg, var(--blue-navy), #1e3a8a); color: white; padding: 12px 8px; text-align: center; border-bottom: 4px solid var(--gold); }
+        .id-top-banner .id-m-title { font-size: 14px; font-weight: bold; line-height: 1.2; }
+        .id-top-banner .id-m-sub { font-size: 9px; color: var(--gold); margin-top: 3px; font-weight: 600; }
+        .id-photo-center { text-align: center; margin: 15px 0; position: relative; }
+        .id-photo-center img { width: 110px; height: 130px; object-fit: cover; border-radius: 8px; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15); background: #f8f9fa; }
+        .id-member-name-badge { background: #008080; color: white; display: inline-block; padding: 5px 15px; font-size: 14px; font-weight: bold; border-radius: 6px; margin-bottom: 12px; letter-spacing: 0.5px; text-transform: uppercase; max-width: 90%; }
+        .id-details-grid { text-align: left; padding: 0 18px; font-size: 12px; color: #334155; line-height: 1.7; margin-bottom: 12px; }
+        .id-details-grid div { margin-bottom: 3px; display: flex; }
+        .id-details-grid b { width: 100px; color: #475569; flex-shrink: 0; }
+        .id-details-grid span { color: #0f172a; font-weight: 600; }
+        .id-bottom-signature-area { display: flex; justify-content: space-between; align-items: flex-end; padding: 8px 18px 5px 18px; border-top: 1px dashed #e2e8f0; margin-top: 8px; }
+        .id-sign-box { text-align: center; width: 90px; }
+        .id-sign-box img { width: 80px; height: 30px; object-fit: contain; }
+        .id-sign-label { font-size: 9px; font-weight: bold; color: #64748b; margin-top: 2px; border-top: 1px solid #cbd5e1; padding-top: 2px; }
+
+        #in-app-printable-report { display: none; background: white; padding: 15px; border-radius: 12px; }
+        #sync-indicator { font-size: 11px; color: #fff; background: #27ae60; padding: 3px 8px; border-radius: 15px; display: inline-block; margin-top: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<!-- DIGITAL RECEIPT POPUP -->
+<div class="modal-overlay" id="receiptModal">
+    <div class="modal-content">
+        <button style="position:absolute; top:10px; right:10px; background:red; color:white; border:none; border-radius:50%; width:28px; height:28px; font-weight:bold; cursor:pointer;" onclick="closeReceiptModal()">X</button>
+        <div class="receipt-card-view" id="single-receipt-pdf-area">
+            <div style="text-align: center;">
+                <img src="https://lh3.googleusercontent.com/d/1KwtP791MqpAKifj_TmaFFUmEDP_KQHLA" style="width: 60px; height: 60px; object-fit: contain; margin-bottom: 2px;">
+            </div>
+            <div class="rc-title">श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी</div>
+            <div class="rc-sub">🚩 ग्राम: उधवा, साहिबगंज (झारखण्ड) 🚩</div>
+            <div class="rc-meta">
+                <div>CL No: <span id="m-id" style="color:var(--dark);">#CL-00</span></div>
+                <div>तारीख: <span id="m-date">00/00/0000</span></div>
+            </div>
+            <div class="rc-body">
+                दाता श्री/श्रीमती <span>&nbsp;<span id="m-name">XYZ</span>&nbsp;</span> (ग्राम: <span>&nbsp;<span id="m-village">उधवा</span>&nbsp;</span>) से मासिक चंदा 
+                महीना <span>&nbsp;<span id="m-month">Jan 2026</span>&nbsp;</span> हेतु 
+                सहयोग स्वरूप राशि <span>&nbsp;₹<span id="m-amt">0</span>/-&nbsp;</span> सहर्ष प्राप्त हुई।
+                <br><small style="color:#666;">(संग्रहकर्ता: <span id="m-collector">-</span>)</small>
+            </div>
+            <div class="rc-footer">
+                <div class="rc-amt-box">प्राप्त राशि: ₹<span id="m-amt-box">0</span>/-</div>
+                <div class="rc-sign">अधिकृत हस्ताक्षर<br>(ठाकुरबारी समिति)</div>
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <button class="btn-main" style="background:#25d366;" onclick="shareOnWhatsApp()">WhatsApp शेयर</button>
+            <button class="btn-main" style="background:#0f4c81;" onclick="downloadSingleReceiptPDF()">रसीद PDF 📄</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- 1. LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="logo-container">
+            <img src="https://lh3.googleusercontent.com/d/1KwtP791MqpAKifj_TmaFFUmEDP_KQHLA" alt="Mandir Logo" class="mandir-logo-img">
+        </div>
+        <div class="login-card">
+            <h2>श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी</h2>
+            <p>सदस्य चंदा प्रबंधन एवं संग्रह पैनल</p>
+            <div class="form-group">
+                <label>यूज़रनेम (Username)</label>
+                <input type="text" id="username" class="form-control" placeholder="यूज़रनेम दर्ज करें">
+            </div>
+            <div class="form-group">
+                <label>पासवर्ड (Password)</label>
+                <input type="password" id="password" class="form-control" placeholder="पासवर्ड दर्ज करें">
+            </div>
+            <button class="btn-main" onclick="handleLogin()">सुरक्षित प्रवेश करें</button>
+            <p id="login-error" style="color: #e53935; font-size: 12px; text-align: center; display: none; margin-top: 12px; font-weight: bold;">❌ गलत यूज़रनेम या पासवर्ड!</p>
+        </div>
+    </div>
+
+    <!-- 2. SYSTEM DASHBOARD SCREEN -->
+    <div id="dashboard">
+        <div class="mandir-header">
+            <button class="btn-logout" onclick="handleLogout()">लॉगआउट 🔓</button>
+            <div class="logo-container" style="margin-bottom: 5px;">
+                <img src="https://lh3.googleusercontent.com/d/1KwtP791MqpAKifj_TmaFFUmEDP_KQHLA" alt="Logo" class="mandir-logo-img">
+            </div>
+            <div class="mandir-title">श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी</div>
+            <div class="mandir-sub">🚩 ग्राम: उधवा, साहिबगंज 🚩</div>
+            <div id="sync-indicator">☁️ क्लाउड से कनेक्टेड</div>
+        </div>
+
+        <div id="main-view" class="main-white-box">
+            <div class="folder-list-container">
+                <div class="folder-list-card" onclick="showChandaFoldersScreen()">
+                    <div class="folder-icon-box">📁</div>
+                    <div class="folder-info-box">
+                        <div class="folder-main-title">1. Member Chanda Directory</div>
+                        <div class="folder-sub-desc">सभी सदस्यों/दाताओं की व्यक्तिगत फोल्डर सूची</div>
+                    </div>
+                    <div class="folder-arrow-right">→</div>
+                </div>
+
+                <div class="folder-list-card kharch-type-card" onclick="openDirectKharchSheet()">
+                    <div class="folder-icon-box">📉</div>
+                    <div class="folder-info-box">
+                        <div class="folder-main-title">2. Kharch</div>
+                        <div class="folder-sub-desc">मंदिर का कुल खर्च एवं लेखा-जोखा</div>
+                    </div>
+                    <div class="folder-arrow-right">→</div>
+                </div>
+
+                <div class="folder-list-card idcard-type-card" onclick="openIDCardVaultView()">
+                    <div class="folder-icon-box">🪪</div>
+                    <div class="folder-info-box">
+                        <div class="folder-main-title">3. ID Card Vault</div>
+                        <div class="folder-sub-desc">सदस्यों के पहचान पत्र एवं दस्तावेज़</div>
+                    </div>
+                    <div class="folder-arrow-right">→</div>
+                </div>
+
+                <div class="folder-list-card note-type-card" onclick="openNotesSystemView()">
+                    <div class="folder-icon-box">📝</div>
+                    <div class="folder-info-box">
+                        <div class="folder-main-title">4. Written Notes</div>
+                        <div class="folder-sub-desc">जरूरी लिखित सूचनाएं व रिकॉर्ड्स</div>
+                    </div>
+                    <div class="folder-arrow-right">→</div>
+                </div>
+
+                <div class="folder-list-card pdf-type-card" onclick="openPdfVaultView()">
+                    <div class="folder-icon-box">📄</div>
+                    <div class="folder-info-box">
+                        <div class="folder-main-title">5. Important PDF</div>
+                        <div class="folder-sub-desc">महत्वपूर्ण PDF कागजात तिजोरी</div>
+                    </div>
+                    <div class="folder-arrow-right">→</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- A. CHANDA DIRECTORY SCREEN (CLEAN MEMBER FOLDERS) -->
+        <div class="view-screen" id="chanda-subfolders-screen">
+            <button class="btn-back" onclick="backToMainHome()">← मुख्य मेनू में आएं</button>
+            
+            <div style="background: #e6fffa; padding: 12px; border-radius: 12px; margin-bottom: 15px; border:1px solid #b2f5ea; text-align: left;">
+                <label style="font-weight: bold; font-size: 12px; display:block; margin-bottom:5px; color:#006644;">🔍 फोल्डर खोजें (CL No / नाम)</label>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="search-ln-input" class="form-control" placeholder="उदा: CL-1 या Tushar दर्ज करें..." style="margin:0;">
+                    <button class="btn-main" style="width:auto; padding:0 15px; background: linear-gradient(to right, #00875a, #005a3c);" onclick="searchMemberOrReceipt()">खोजें</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top:0; color: var(--dark); font-size: 16px; text-align: left;">📁 नया व्यक्ति फोल्डर जोड़ें</h3>
+            <div style="background:#fdfdfd; padding:12px; border-radius:10px; border:1px solid #edf2f7; margin-bottom:15px;">
+                <div class="form-group"><input type="text" id="new-member-name" class="form-control" placeholder="व्यक्ति का नाम (उदा: Tushar)..."></div>
+                <div class="form-group"><input type="number" id="new-member-mobile" class="form-control" placeholder="मोबाइल नंबर..."></div>
+                <div class="form-group"><input type="text" id="new-member-village" class="form-control" placeholder="गांव/स्थान (उदा: Sombaarihat)..."></div>
+                <button class="btn-main" style="padding:10px;" onclick="createNewMemberFolder()">+ नया फोल्डर बनाएं</button>
+            </div>
+
+            <h3 style="margin-top:0; color: var(--dark); font-size: 16px; text-align: left;">📁 सभी सदस्यों के फोल्डर</h3>
+            <div class="folder-list-container" id="subfolder-display-zone"></div>
+        </div>
+
+        <!-- B. DATA SHEET VIEW (CHANDA ENTRY & HISTORY) -->
+        <div class="view-screen" id="data-sheet-screen">
+            <button class="btn-back" onclick="backFromDataSheet()">← वापस जाएं</button>
+            <h3 id="sheet-title" style="margin-top:0; color: var(--dark); font-size: 16px;">📁 सदस्य चंदा विवरण</h3>
+            
+            <div class="report-btn-grid">
+                <button class="btn-action-report" style="background: #25d366;" onclick="shareFullFolderOnWhatsApp()">🟢 WhatsApp रिपोर्ट</button>
+                <button class="btn-action-report" style="background: #2563eb;" onclick="downloadFullReportPDF()">📄 PDF रिपोर्ट डाउनलोड</button>
+            </div>
+            
+            <div id="total-amount-counter" class="total-badge">कुल धनराशि: ₹0</div>
+            
+            <!-- CHANDA COLLECTION FORM WITH AUTOFILL -->
+            <div style="background: #fdfdfd; padding: 14px; border-radius: 12px; border: 1px solid #edf2f7; margin-bottom: 15px;">
+                <h4 style="margin-top:0; color:#4a5568; font-size:13px;" id="form-action-title">चंदा प्रविष्टि जोड़ें</h4>
+                
+                <div class="form-group">
+                    <label>दाता का नाम</label>
+                    <input type="text" id="data-name" class="form-control" readonly>
+                </div>
+                <div class="form-group" id="mobile-field-wrapper">
+                    <label>मोबाइल नंबर</label>
+                    <input type="number" id="data-mobile" class="form-control" readonly>
+                </div>
+                <div class="form-group" id="village-field-wrapper">
+                    <label>गांव/स्थान</label>
+                    <input type="text" id="data-village" class="form-control" readonly>
+                </div>
+                <div class="form-group" id="kharch-by-wrapper" style="display:none;">
+                    <label>खर्चकर्ता का नाम</label>
+                    <input type="text" id="data-kharch-by" class="form-control" placeholder="खर्च करने वाले का नाम...">
+                </div>
+                <div class="form-group" id="collector-field-wrapper">
+                    <label>कलेक्टर (संग्रहकर्ता) का नाम</label>
+                    <input type="text" id="data-collector" class="form-control" placeholder="कलेक्टर का नाम लिखें...">
+                </div>
+                <div class="form-group" id="month-field-wrapper">
+                    <label>महीना (Month)</label>
+                    <select id="data-month" class="form-control">
+                        <option value="Jan">Jan (जनवरी)</option>
+                        <option value="Feb">Feb (फरवरी)</option>
+                        <option value="Mar">Mar (मार्च)</option>
+                        <option value="Apr">Apr (अप्रैल)</option>
+                        <option value="May">May (मई)</option>
+                        <option value="Jun">Jun (जून)</option>
+                        <option value="Jul">Jul (जुलाई)</option>
+                        <option value="Aug">Aug (अगस्त)</option>
+                        <option value="Sep">Sep (सितंबर)</option>
+                        <option value="Oct">Oct (अक्टूबर)</option>
+                        <option value="Nov">Nov (नवंबर)</option>
+                        <option value="Dec">Dec (दिसंबर)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>रकम / राशि (₹)</label>
+                    <input type="number" id="data-amount" class="form-control" placeholder="राशि दर्ज करें...">
+                </div>
+                <div class="form-group">
+                    <label>तारीख</label>
+                    <input type="date" id="data-date" class="form-control">
+                </div>
+                <button class="btn-main" id="btn-save-data" onclick="saveNewEntry()">चंदा रिकॉर्ड सहेजें</button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead><tr id="table-head-row"><th>CL No</th><th>महीना / तारीख</th><th>कलेक्टर</th><th>रकम (₹)</th><th>कार्रवाई</th></tr></thead>
+                    <tbody id="table-rows-container"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- C. ID CARD VAULT SCREEN -->
+        <div class="view-screen" id="idcard-vault-screen">
+            <button class="btn-back" onclick="backToMainHome()">← मुख्य मेनू में आएं</button>
+            <h3 style="margin-top:0; color: var(--dark); font-size: 16px;">🪪 3. ID Card Vault System</h3>
+            
+            <div style="background: #e0f2fe; padding: 12px; border-radius: 12px; margin-bottom: 15px; border:1px solid #bae6fd; text-align: left;">
+                <label style="font-weight: bold; font-size: 12px; display:block; margin-bottom:5px;">🔍 CL नंबर से आईडी-कार्ड खोजें</label>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="search-cl-input" class="form-control" placeholder="उदा: CL-101..." style="margin:0;">
+                    <button class="btn-main" style="width:auto; padding:0 15px;" onclick="searchIDCardByCL()">खोजें</button>
+                </div>
+                
+                <div id="id-card-render-holder" class="id-card-render-holder">
+                    <div class="premium-vertical-id" id="single-idcard-pdf-area">
+                        <div class="id-top-banner">
+                            <div class="id-m-title">श्री श्री 108 लक्ष्मी नारायण देव ठाकुरबारी</div>
+                            <div class="id-m-sub">🚩 ग्राम: उधवा, साहिबगंज (झारखण्ड) 🚩</div>
+                        </div>
+                        <div class="id-photo-center"><img id="card-render-photo" src="" alt="Member Photo"></div>
+                        <div class="id-member-name-badge" id="card-render-name">MEMBER NAME</div>
+                        <div class="id-details-grid">
+                            <div><b>कंट्रोल No (CL)</b>: <span id="card-render-cl">-</span></div>
+                            <div><b>मोबाइल नंबर</b>: <span id="card-render-phone">-</span></div>
+                            <div><b>आधार कार्ड No</b>: <span id="card-render-aadhar">-</span></div>
+                        </div>
+                        <div class="id-bottom-signature-area">
+                            <div class="id-sign-box"><img id="card-render-sign" src="" alt="Sign"><div class="id-sign-label">सदस्य हस्ताक्षर</div></div>
+                            <div class="id-sign-box"><img src="https://lh3.googleusercontent.com/d/1KwtP791MqpAKifj_TmaFFUmEDP_KQHLA" style="width:30px; height:30px; object-fit:contain;"><div class="id-sign-label">समिति मुहर</div></div>
+                        </div>
+                    </div>
+                    <button class="btn-main" style="background:#0f4c81; margin-top:12px;" onclick="downloadIDCardPDF()">ID कार्ड PDF डाउनलोड 📄</button>
+                </div>
+            </div>
+
+            <div style="background: #fdfdfd; padding: 12px; border-radius: 12px; border: 1px solid #edf2f7; margin-bottom: 15px;">
+                <h4 style="margin-top:0; color:#4a5568; font-size:13px; text-align: left;">नया सदस्य आईडी रिकॉर्ड जोड़ें</h4>
+                <div class="form-group"><label>CL Number</label><input type="text" id="id-cl" class="form-control" placeholder="उदा: CL-101..."></div>
+                <div class="form-group"><label>नाम</label><input type="text" id="id-name" class="form-control" placeholder="नाम लिखें..."></div>
+                <div class="form-group"><label>मोबाइल नंबर</label><input type="number" id="id-mobile" class="form-control" placeholder="मोबाइल नंबर..."></div>
+                <div class="form-group"><label>आधार नंबर</label><input type="number" id="id-aadhar" class="form-control" placeholder="आधार नंबर..."></div>
+                <div class="form-group"><label>फोटो अपलोड</label><input type="file" id="id-photo-file" class="form-control" accept="image/*" onchange="compressAndConvertFile(event, 'photo')"></div>
+                <div class="form-group"><label>हस्ताक्षर अपलोड</label><input type="file" id="id-sign-file" class="form-control" accept="image/*" onchange="compressAndConvertFile(event, 'sign')"></div>
+                <button class="btn-main" onclick="saveNewIDCard()">आईडी रिकॉर्ड सुरक्षित करें</button>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>CL No</th><th>नाम</th><th>मोबाइल</th><th>कार्रवाई</th></tr></thead>
+                    <tbody id="idcard-rows-container"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- D. NOTES SYSTEM SCREEN -->
+        <div class="view-screen" id="notes-system-screen">
+            <button class="btn-back" onclick="backToMainHome()">← मुख्य मेनू में आएं</button>
+            <h3 style="margin-top:0; color: var(--dark); font-size: 16px;">📝 4. Written Notes & Records</h3>
+            <div style="background: #fdfdfd; padding: 12px; border-radius: 12px; border: 1px solid #edf2f7; margin-bottom: 15px;">
+                <h4 style="margin-top:0; color:#4a5568; font-size:13px; text-align: left;">नया नोट टाइप करें</h4>
+                <div class="form-group"><textarea id="note-text-area" class="form-control" rows="3" placeholder="यहाँ टिप्पणी लिखें..."></textarea></div>
+                <button class="btn-main" onclick="saveNewNote()">नोट सुरक्षित करें</button>
+            </div>
+            <div id="notes-display-list-zone"></div>
+        </div>
+
+        <!-- E. IMPORTANT PDF VAULT SCREEN -->
+        <div class="view-screen" id="pdf-vault-screen">
+            <button class="btn-back" onclick="backToMainHome()">← मुख्य मेनू में आएं</button>
+            <h3 style="margin-top:0; color: var(--dark); font-size: 16px;">📄 5. Important PDF Vault</h3>
+            <div style="background: #fdfdfd; padding: 12px; border-radius: 12px; border: 1px solid #edf2f7; margin-bottom: 15px;">
+                <h4 style="margin-top:0; color:#4a5568; font-size:13px; text-align: left;">नया दस्तावेज़ / PDF अपलोड करें</h4>
+                <div class="form-group">
+                    <label>शीर्षक / नाम</label>
+                    <input type="text" id="pdf-title-input" class="form-control" placeholder="उदा: ऑडिट रिपोर्ट...">
+                </div>
+                <div class="form-group">
+                    <label>फाइल चुनें</label>
+                    <input type="file" id="pdf-file-input" class="form-control" accept="application/pdf, image/*" onchange="processDocumentUpload(event)">
+                </div>
+                <button class="btn-main" style="background: linear-gradient(to right, #a855f7, #7c3aed);" onclick="saveNewUploadedDocument()">सुरक्षित करें</button>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>शीर्षक</th><th>तारीख</th><th>कार्रवाई</th></tr></thead>
+                    <tbody id="pdf-rows-container"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- IN-APP PRINT PREVIEW BLOCK FOR PDF REPORT -->
+    <div id="in-app-printable-report" style="background: white; padding: 15px; border-radius: 12px;">
+        <div style="text-align: center; border-bottom: 3px double #b34700; padding-bottom: 12px;">
+            <h3 style="margin:0; color:#b34700;">श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी</h3>
+            <div style="font-size: 11px; font-weight: bold;">🚩 ग्राम: उधवा, साहिबगंज (झारखण्ड) 🚩</div>
+        </div>
+        <h4 id="print-folder-title" style="background:#fff4eb; padding:8px; border-radius:6px; font-size: 14px; margin: 10px 0;">📁 रिपोर्ट विवरण: </h4>
+        <table style="width:100%; border-collapse: collapse; font-size: 11px;">
+            <thead><tr id="print-table-head"><th>CL No</th><th>महीना / विवरण</th><th>कलेक्टर</th><th>रकम</th><th>तारीख</th></tr></thead>
+            <tbody id="print-table-rows"></tbody>
+        </table>
+        <h3 id="print-total-box" style="text-align:right; color:#b34700; margin-top:15px; font-size: 14px;">कुल राशि: ₹0/-</h3>
+    </div>
+</div>
+
+<script>
+    var SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxKF7nRoDQX7i67-k9E7lWWZI2qI3G_eZO8zNN2tgD-l9WThWkrFelKpV8v4tiCeDXNMw/exec";
+
+    var currentMode = 'chanda'; 
+    var currentMemberKey = null; 
+    var sharedTextBuffer = "";
+    var sharedRecipientMobile = "";
+    var base64PhotoStr = "";
+    var base64SignStr = "";
+    var uploadedDocBase64 = "";
+    var uploadedDocType = "";
+
+    var appDatabase = { members: {}, kharchList: [], idcards: [], notes: [], pdfDocs: [] };
+
+    try {
+        var rawData = localStorage.getItem('mandirMemberDB_v4');
+        if (rawData) {
+            var parsed = JSON.parse(rawData);
+            if (parsed) { 
+                appDatabase = parsed; 
+                if (!appDatabase.members) { appDatabase.members = {}; }
+                if (!appDatabase.pdfDocs) { appDatabase.pdfDocs = []; }
+                if (!appDatabase.idcards) { appDatabase.idcards = []; }
+                if (!appDatabase.kharchList) { appDatabase.kharchList = []; }
+                if (!appDatabase.notes) { appDatabase.notes = []; }
+            }
+        }
+    } catch(e) { console.log("Init fresh database"); }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        fetchLiveDataFromGoogleSheet();
+    });
+
+    function updateSyncStatus(text, color) {
+        var ind = document.getElementById('sync-indicator');
+        if(ind) { ind.innerText = text; ind.style.background = color; }
+    }
+
+    function fetchLiveDataFromGoogleSheet() {
+        if(!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes("यहाँ_अपना")) {
+            updateSyncStatus("⚠️ URL सेट नहीं है", "#e67e22");
+            return;
+        }
+        updateSyncStatus("🔄 डेटा लोड हो रहा है...", "#2980b9");
+        fetch(SHEET_WEB_APP_URL)
+        .then(res => res.json())
+        .then(data => {
+            if(data) {
+                appDatabase = data;
+                if (!appDatabase.members) { appDatabase.members = {}; }
+                if (!appDatabase.pdfDocs) { appDatabase.pdfDocs = []; }
+                if (!appDatabase.idcards) { appDatabase.idcards = []; }
+                if (!appDatabase.kharchList) { appDatabase.kharchList = []; }
+                if (!appDatabase.notes) { appDatabase.notes = []; }
+                localStorage.setItem('mandirMemberDB_v4', JSON.stringify(appDatabase));
+                updateSyncStatus("☁️ लाइव डेटा कनेक्टेड", "#27ae60");
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            updateSyncStatus("❌ ऑफलाइन मोड चालू", "#c0392b");
+        });
+    }
+
+    function saveDataToGoogleSheet() {
+        localStorage.setItem('mandirMemberDB_v4', JSON.stringify(appDatabase));
+        if(!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes("यहाँ_अपना")) return;
+
+        updateSyncStatus("⏳ क्लाउड में सहेज रहा है...", "#f39c12");
+        fetch(SHEET_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify(appDatabase),
+            headers: { 'Content-Type': 'application/json' }
+        })
+        .then(() => { updateSyncStatus("✅ क्लाउड में सुरक्षित", "#27ae60"); })
+        .catch(err => {
+            console.error(err);
+            updateSyncStatus("❌ सेव fail (लोकल सुरक्षित)", "#c0392b");
+        });
+    }
+
+    function handleLogin() {
+        var u = document.getElementById('username').value.trim();
+        var p = document.getElementById('password').value.trim();
+        if (u === '9113774515' && p === 'Mandir108') {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('login-error').style.display = 'none';
+        } else { document.getElementById('login-error').style.display = 'block'; }
+    }
+
+    function handleLogout() {
+        if(confirm("लॉगआउट करना चाहते हैं?")) {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'block';
+            backToMainHome();
+        }
+    }
+
+    function backToMainHome() {
+        document.getElementById('chanda-subfolders-screen').style.display = 'none';
+        document.getElementById('data-sheet-screen').style.display = 'none';
+        document.getElementById('idcard-vault-screen').style.display = 'none';
+        document.getElementById('notes-system-screen').style.display = 'none';
+        document.getElementById('pdf-vault-screen').style.display = 'none';
+        document.getElementById('main-view').style.display = 'block';
+    }
+
+    // --- 1. MEMBER CHANDA DIRECTORY ---
+    function showChandaFoldersScreen() {
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('chanda-subfolders-screen').style.display = 'block';
+        document.getElementById('search-ln-input').value = '';
+        renderMemberFolders();
+    }
+
+    function renderMemberFolders() {
+        var zone = document.getElementById('subfolder-display-zone');
+        zone.innerHTML = '';
+        var keys = Object.keys(appDatabase.members);
+        
+        if(keys.length === 0) {
+            zone.innerHTML = `<div style="text-align:center; color:#718096; padding:15px;">कोई सदस्य फोल्डर मौजूद नहीं है। ऊपर फॉर्म से नया फोल्डर बनाएं।</div>`;
+            return;
+        }
+
+        keys.forEach(function(mKey, idx) {
+            var mem = appDatabase.members[mKey];
+            var card = document.createElement('div');
+            card.className = 'folder-list-card';
+            
+            card.innerHTML = `
+                <div class="folder-icon-box" onclick="openMemberChandaSheet('${mKey}')">📁</div>
+                <div class="folder-info-box" onclick="openMemberChandaSheet('${mKey}')">
+                    <div class="folder-main-title">${idx + 1}. ${mem.name}</div>
+                </div>
+                <button class="btn-sm" style="background:#fff5f5; color:red;" onclick="deleteMemberFolder('${mKey}')">🗑️</button>
+            `;
+            zone.appendChild(card);
+        });
+    }
+
+    function createNewMemberFolder() {
+        var name = document.getElementById('new-member-name').value.trim();
+        var mobile = document.getElementById('new-member-mobile').value.trim();
+        var village = document.getElementById('new-member-village').value.trim();
+
+        if(!name) return alert('कृपया व्यक्ति का नाम लिखें!');
+        
+        var mKey = "MEM_" + Date.now();
+        appDatabase.members[mKey] = {
+            name: name,
+            mobile: mobile,
+            village: village || 'Sombaarihat',
+            records: []
+        };
+
+        saveDataToGoogleSheet();
+        document.getElementById('new-member-name').value = '';
+        document.getElementById('new-member-mobile').value = '';
+        document.getElementById('new-member-village').value = '';
+        renderMemberFolders();
+        alert("✅ " + name + " का नया फोल्डर बन गया है!");
+    }
+
+    function deleteMemberFolder(mKey) {
+        var memName = appDatabase.members[mKey] ? appDatabase.members[mKey].name : "";
+        if (confirm("क्या आप '" + memName + "' का पूरा फोल्डर डिलीट करना चाहते हैं?")) {
+            delete appDatabase.members[mKey];
+            saveDataToGoogleSheet();
+            renderMemberFolders();
+        }
+    }
+
+    function openMemberChandaSheet(mKey) {
+        currentMode = 'chanda'; 
+        currentMemberKey = mKey;
+        var mem = appDatabase.members[mKey];
+
+        document.getElementById('chanda-subfolders-screen').style.display = 'none';
+        document.getElementById('data-sheet-screen').style.display = 'block';
+        
+        document.getElementById('sheet-title').innerText = `📂 फोल्डर: ${mem.name}`;
+        document.getElementById('form-action-title').innerText = "मासिक चंदा प्रविष्टि जोड़ें";
+        
+        document.getElementById('data-name').value = mem.name;
+        document.getElementById('data-mobile').value = mem.mobile;
+        document.getElementById('data-village').value = mem.village;
+        
+        document.getElementById('mobile-field-wrapper').style.display = "block";
+        document.getElementById('village-field-wrapper').style.display = "block";
+        document.getElementById('collector-field-wrapper').style.display = "block";
+        document.getElementById('month-field-wrapper').style.display = "block";
+        document.getElementById('kharch-by-wrapper').style.display = "none";
+        
+        document.getElementById('table-head-row').innerHTML = "<th>CL No</th><th>महीना / तारीख</th><th>कलेक्टर</th><th>रकम (₹)</th><th>कार्रवाई</th>";
+        document.getElementById('btn-save-data').style.background = 'linear-gradient(to right, #27ae60, #2196f3)';
+        document.getElementById('data-date').value = new Date().toISOString().split('T')[0];
+        
+        renderRecordsTable();
+    }
+
+    function searchMemberOrReceipt() {
+        var query = document.getElementById('search-ln-input').value.trim().toLowerCase();
+        if(!query) return alert('खोजने के लिए CL No या नाम लिखें!');
+
+        var foundKey = null;
+        var keys = Object.keys(appDatabase.members);
+
+        for (var i = 0; i < keys.length; i++) {
+            var k = keys[i];
+            var mem = appDatabase.members[k];
+            var clNo = "cl-" + (i + 1);
+            
+            if (clNo === query || (i + 1).toString() === query || mem.name.toLowerCase().includes(query)) {
+                foundKey = k;
+                break;
+            }
+        }
+
+        if (foundKey) {
+            openMemberChandaSheet(foundKey);
+        } else {
+            alert('❌ इस विवरण का कोई फोल्डर नहीं मिला!');
+        }
+    }
+
+    // --- 2. KHARCH MODULE ---
+    function openDirectKharchSheet() {
+        currentMode = 'kharch'; 
+        currentMemberKey = null;
+
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('data-sheet-screen').style.display = 'block';
+        document.getElementById('sheet-title').innerText = `📂 Kharch (खर्च का ब्यौरा)`;
+        document.getElementById('form-action-title').innerText = "नए खर्च का विवरण जोड़ें";
+        
+        document.getElementById('data-name').readOnly = false;
+        document.getElementById('data-name').placeholder = "सामग्री/वजह लिखें...";
+        document.getElementById('data-name').value = '';
+        
+        document.getElementById('mobile-field-wrapper').style.display = "none";
+        document.getElementById('village-field-wrapper').style.display = "none";
+        document.getElementById('collector-field-wrapper').style.display = "none";
+        document.getElementById('month-field-wrapper').style.display = "none";
+        document.getElementById('kharch-by-wrapper').style.display = "block";
+        
+        document.getElementById('table-head-row').innerHTML = "<th>Sl No</th><th>सामग्री / वजह</th><th>खर्चकर्ता</th><th>राशि (₹)</th><th>तारीख</th><th>कार्रवाई</th>";
+        document.getElementById('btn-save-data').style.background = 'linear-gradient(to right, #e74c3c, #d35400)';
+        document.getElementById('data-date').value = new Date().toISOString().split('T')[0];
+        
+        renderRecordsTable();
+    }
+
+    function backFromDataSheet() {
+        document.getElementById('data-sheet-screen').style.display = 'none';
+        if(currentMode === 'chanda') {
+            document.getElementById('data-name').readOnly = true;
+            document.getElementById('chanda-subfolders-screen').style.display = 'block';
+            renderMemberFolders();
+        } else {
+            document.getElementById('main-view').style.display = 'block';
+        }
+    }
+
+    function renderRecordsTable() {
+        var container = document.getElementById('table-rows-container');
+        container.innerHTML = '';
+        var records = currentMode === 'chanda' ? appDatabase.members[currentMemberKey].records : appDatabase.kharchList;
+        var totalSum = 0;
+
+        if (records) {
+            var memberIndex = 1;
+            if(currentMode === 'chanda') {
+                var keys = Object.keys(appDatabase.members);
+                memberIndex = keys.indexOf(currentMemberKey) + 1;
+            }
+
+            records.forEach(function(rec, idx) {
+                totalSum += rec.amount;
+                var tr = document.createElement('tr');
+                
+                if (currentMode === 'chanda') {
+                    var displayCL = "CL-" + memberIndex;
+                    var actBtn = `<button class="btn-bill" onclick="openReceiptModal('${displayCL}', ${idx})">रसीद 📄</button><button class="btn-sm" onclick="deleteRecordEntry(${idx})">🗑️</button>`;
+                    tr.innerHTML = `<td><b>${displayCL}</b></td><td><b>${rec.month}</b> (${rec.date})</td><td>${rec.collector || "-"}</td><td style="font-weight:700; color:#38a169;">₹${rec.amount}</td><td>${actBtn}</td>`;
+                } else {
+                    var slNo = idx + 1;
+                    var actBtn = `<button class="btn-sm" onclick="deleteRecordEntry(${idx})">हटाएं</button>`;
+                    tr.innerHTML = `<td><b>#${slNo}</b></td><td style="font-weight:600;">${rec.name}</td><td>${rec.kharchBy || "-"}</td><td style="font-weight:700; color:#e53e3e;">₹${rec.amount}</td><td>${rec.date}</td><td>${actBtn}</td>`;
+                }
+                container.appendChild(tr);
+            });
+        }
+        var cb = document.getElementById('total-amount-counter');
+        cb.className = currentMode === 'chanda' ? "total-badge" : "total-badge expense-type";
+        cb.innerText = currentMode === 'chanda' ? `कुल प्राप्त धनराशि: ₹${totalSum}` : `कुल खर्च राशि: ₹${totalSum}`;
+    }
+
+    function saveNewEntry() {
+        var name = document.getElementById('data-name').value.trim();
+        var amount = document.getElementById('data-amount').value.trim();
+        var date = document.getElementById('data-date').value;
+        
+        if (!name || !amount || !date) return alert('कृपया पूरी जानकारी भरें!');
+
+        if (currentMode === 'chanda') {
+            var collector = document.getElementById('data-collector').value.trim();
+            var month = document.getElementById('data-month').value;
+            
+            var entry = {
+                month: month,
+                amount: parseFloat(amount),
+                date: date,
+                collector: collector || 'समिति'
+            };
+            
+            appDatabase.members[currentMemberKey].records.push(entry);
+            document.getElementById('data-amount').value = '';
+            document.getElementById('data-collector').value = '';
+        } else {
+            var kharchBy = document.getElementById('data-kharch-by').value.trim();
+            if(!kharchBy) return alert('खर्च करने वाले का नाम लिखें!');
+            
+            var entry = { name: name, amount: parseFloat(amount), date: date, kharchBy: kharchBy };
+            appDatabase.kharchList.push(entry);
+            document.getElementById('data-name').value = '';
+            document.getElementById('data-amount').value = '';
+            document.getElementById('data-kharch-by').value = '';
+        }
+        
+        saveDataToGoogleSheet();
+        renderRecordsTable();
+    }
+
+    function deleteRecordEntry(index) {
+        if (confirm('क्या आप इसे मिटाना चाहते हैं?')) {
+            if(currentMode === 'chanda') appDatabase.members[currentMemberKey].records.splice(index, 1);
+            else appDatabase.kharchList.splice(index, 1);
+            saveDataToGoogleSheet();
+            renderRecordsTable();
+        }
+    }
+
+    // --- 3. ID CARD MODULE ---
+    function openIDCardVaultView() {
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('idcard-vault-screen').style.display = 'block';
+        document.getElementById('search-cl-input').value = '';
+        document.getElementById('id-card-render-holder').style.display = 'none';
+        base64PhotoStr = ""; base64SignStr = ""; 
+        renderIDCardsTable();
+    }
+
+    function compressAndConvertFile(event, type) {
+        var file = event.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var img = new Image();
+            img.onload = function() {
+                var canvas = document.createElement('canvas');
+                var max_size = (type === 'photo') ? 220 : 120;
+                var width = img.width; var height = img.height;
+                if (width > max_size) { height *= max_size / width; width = max_size; }
+                canvas.width = width; canvas.height = height;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                var CompressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+                if (type === 'photo') base64PhotoStr = CompressedBase64;
+                if (type === 'sign') base64SignStr = CompressedBase64;
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function renderIDCardsTable() {
+        var container = document.getElementById('idcard-rows-container');
+        container.innerHTML = '';
+        appDatabase.idcards.forEach(function(card, idx) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td style="font-weight:bold; color:var(--dark);">${card.cl}</td>
+                <td style="font-weight:600;">${card.name}</td>
+                <td>${card.mobile}</td>
+                <td><button class="btn-sm" onclick="deleteIDCard(${idx})">मिटाएं</button></td>
+            `;
+            container.appendChild(tr);
+        });
+    }
+
+    function saveNewIDCard() {
+        var cl = document.getElementById('id-cl').value.trim().toUpperCase();
+        var name = document.getElementById('id-name').value.trim();
+        var mobile = document.getElementById('id-mobile').value.trim();
+        var aadhar = document.getElementById('id-aadhar').value.trim();
+
+        if(!cl || !name || !mobile) return alert('कृपया विवरण भरें!');
+        
+        var finalPhoto = base64PhotoStr || "https://img.icons8.com/illustrations/xl/o/placeholder.png";
+        var finalSign = base64SignStr || "https://img.icons8.com/ios/100/signature.png";
+
+        var newCard = { cl: cl, name: name, mobile: mobile, aadhar: aadhar, photo: finalPhoto, sign: finalSign };
+        appDatabase.idcards.push(newCard);
+        
+        saveDataToGoogleSheet();
+
+        document.getElementById('id-cl').value = ''; document.getElementById('id-name').value = '';
+        document.getElementById('id-mobile').value = ''; document.getElementById('id-aadhar').value = '';
+        document.getElementById('id-photo-file').value = ''; document.getElementById('id-sign-file').value = '';
+        base64PhotoStr = ""; base64SignStr = "";
+        renderIDCardsTable();
+        alert('🪪 सदस्य रिकॉर्ड सुरक्षित हो गया!');
+    }
+
+    function deleteIDCard(idx) {
+        if(confirm('हटाना चाहते हैं?')) {
+            appDatabase.idcards.splice(idx, 1);
+            saveDataToGoogleSheet();
+            renderIDCardsTable();
+        }
+    }
+
+    function searchIDCardByCL() {
+        var query = document.getElementById('search-cl-input').value.trim().toUpperCase();
+        var renderHolder = document.getElementById('id-card-render-holder');
+        if(!query) return alert('CL नंबर दर्ज करें!');
+
+        var match = null;
+        for(var i=0; i<appDatabase.idcards.length; i++) {
+            if(appDatabase.idcards[i].cl === query) { match = appDatabase.idcards[i]; break; }
+        }
+
+        if(match) {
+            renderHolder.style.display = 'block';
+            document.getElementById('card-render-photo').src = match.photo;
+            document.getElementById('card-render-name').innerText = match.name;
+            document.getElementById('card-render-cl').innerText = match.cl;
+            document.getElementById('card-render-phone').innerText = match.mobile;
+            document.getElementById('card-render-aadhar').innerText = match.aadhar;
+            document.getElementById('card-render-sign').src = match.sign;
+        } else {
+            renderHolder.style.display = 'none';
+            alert('❌ रिकॉर्ड नहीं मिला!');
+        }
+    }
+
+    // --- 4. NOTES MODULE ---
+    function openNotesSystemView() {
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('notes-system-screen').style.display = 'block';
+        renderNotesCollection();
+    }
+
+    function renderNotesCollection() {
+        var zone = document.getElementById('notes-display-list-zone'); zone.innerHTML = '';
+        if(appDatabase.notes.length === 0) {
+            zone.innerHTML = `<div style="text-align:center; color:#a0aec0; padding:20px; font-size:12px;">कोई नोट नहीं है।</div>`;
+            return;
+        }
+        appDatabase.notes.forEach(function(note, idx) {
+            var box = document.createElement('div');
+            box.style.background = '#fcfdfa'; box.style.border = '1px solid #d1e7dd'; box.style.padding = '10px';
+            box.style.borderRadius = '8px'; box.style.marginBottom = '8px'; box.style.position = 'relative'; box.style.textAlign = 'left';
+            box.innerHTML = `<span style="font-size:10px; color:#666; display:block; margin-bottom:4px;">🕒 तारीख: ${note.date}</span><p style="margin:0; font-size:13px; color:#333; font-weight:500; white-space:pre-wrap;">${note.text}</p><button class="btn-sm" style="position:absolute; top:6px; right:6px; padding:2px 5px;" onclick="deleteNoteEntry(${idx})">🗑️</button>`;
+            zone.appendChild(box);
+        });
+    }
+
+    function saveNewNote() {
+        var txt = document.getElementById('note-text-area').value.trim();
+        if(!txt) return alert('कुछ टाइप करें!');
+        var today = new Date().toLocaleDateString('hi-IN') + " " + new Date().toLocaleTimeString('hi-IN', {hour: '2-digit', minute:'2-digit'});
+        appDatabase.notes.push({ text: txt, date: today });
+        saveDataToGoogleSheet();
+        document.getElementById('note-text-area').value = '';
+        renderNotesCollection();
+    }
+
+    function deleteNoteEntry(idx) {
+        if(confirm('हटाना चाहते हैं?')) {
+            appDatabase.notes.splice(idx, 1);
+            saveDataToGoogleSheet();
+            renderNotesCollection();
+        }
+    }
+
+    // --- 5. IMPORTANT PDF VAULT ---
+    function openPdfVaultView() {
+        document.getElementById('main-view').style.display = 'none';
+        document.getElementById('pdf-vault-screen').style.display = 'block';
+        document.getElementById('pdf-title-input').value = '';
+        document.getElementById('pdf-file-input').value = '';
+        uploadedDocBase64 = ""; uploadedDocType = "";
+        renderPdfDocsTable();
+    }
+
+    function processDocumentUpload(event) {
+        var file = event.target.files[0];
+        if(!file) return;
+        uploadedDocType = file.type;
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            if(file.type.includes('image')) {
+                var img = new Image();
+                img.onload = function() {
+                    var canvas = document.createElement('canvas');
+                    var width = img.width; var height = img.height;
+                    if (width > 800) { height *= 800 / width; width = 800; }
+                    canvas.width = width; canvas.height = height;
+                    var ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    uploadedDocBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                };
+                img.src = e.target.result;
+            } else {
+                uploadedDocBase64 = e.target.result;
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function saveNewUploadedDocument() {
+        var title = document.getElementById('pdf-title-input').value.trim();
+        if(!title || !uploadedDocBase64) return alert('शीर्षक लिखें और फ़ाइल चुनें!');
+
+        var today = new Date().toLocaleDateString('hi-IN');
+        var docEntry = { title: title, fileData: uploadedDocBase64, fileType: uploadedDocType, date: today };
+        
+        appDatabase.pdfDocs.push(docEntry);
+        saveDataToGoogleSheet();
+
+        document.getElementById('pdf-title-input').value = '';
+        document.getElementById('pdf-file-input').value = '';
+        uploadedDocBase64 = ""; uploadedDocType = "";
+        
+        renderPdfDocsTable();
+        alert('📄 दस्तावेज़ सुरक्षित हो गया!');
+    }
+
+    function renderPdfDocsTable() {
+        var container = document.getElementById('pdf-rows-container');
+        container.innerHTML = '';
+        if(!appDatabase.pdfDocs || appDatabase.pdfDocs.length === 0) {
+            container.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#999;">कोई दस्तावेज़ उपलब्ध नहीं</td></tr>`;
+            return;
+        }
+        appDatabase.pdfDocs.forEach(function(doc, idx) {
+            var tr = document.createElement('tr');
+            var viewBtn = `<button class="btn-bill" style="background:#f3e8ff; color:#7c3aed; border-color:#e9d5ff;" onclick="viewPdfDocument(${idx})">देखें 👀</button>`;
+            var delBtn = `<button class="btn-sm" onclick="deletePdfDocument(${idx})">🗑️</button>`;
+            tr.innerHTML = `<td style="font-weight:600; text-align:left;">${doc.title}</td><td>${doc.date}</td><td>${viewBtn} ${delBtn}</td>`;
+            container.appendChild(tr);
+        });
+    }
+
+    function viewPdfDocument(idx) {
+        var doc = appDatabase.pdfDocs[idx];
+        if(!doc || !doc.fileData) return alert('फ़ाइल लोड नहीं हो सकी!');
+        
+        try {
+            var parts = doc.fileData.split(';base64,');
+            var contentType = parts[0].split(':')[1];
+            var raw = window.atob(parts[1]);
+            var rawLength = raw.length;
+            var uInt8Array = new Uint8Array(rawLength);
+            for (var i = 0; i < rawLength; ++i) {
+                uInt8Array[i] = raw.charCodeAt(i);
+            }
+            var blob = new Blob([uInt8Array], {type: contentType});
+            var blobUrl = URL.createObjectURL(blob);
+            
+            var a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = doc.title + (contentType.includes('pdf') ? ".pdf" : ".jpg");
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } catch(e) {
+            alert("डाउनलोड शुरू हो गया है।");
+        }
+    }
+
+    function deletePdfDocument(idx) {
+        if(confirm('हटाना चाहते हैं?')) {
+            appDatabase.pdfDocs.splice(idx, 1);
+            saveDataToGoogleSheet();
+            renderPdfDocsTable();
+        }
+    }
+
+    // --- RECEIPT & WHATSAPP GENERATION (CL NUMBER UPDATED) ---
+    function openReceiptModal(clNoStr, recordIndex) {
+        var mem = appDatabase.members[currentMemberKey];
+        var rec = mem.records[recordIndex];
+        var formattedDate = rec.date.split('-').reverse().join('/');
+        var receiptCLNo = "#" + clNoStr;
+
+        document.getElementById('m-id').innerText = receiptCLNo;
+        document.getElementById('m-date').innerText = formattedDate;
+        document.getElementById('m-name').innerText = mem.name;
+        document.getElementById('m-village').innerText = mem.village || "उधवा";
+        document.getElementById('m-month').innerText = rec.month;
+        document.getElementById('m-amt').innerText = rec.amount.toFixed(2);
+        document.getElementById('m-amt-box').innerText = rec.amount;
+        document.getElementById('m-collector').innerText = rec.collector || "समिति";
+
+        sharedRecipientMobile = mem.mobile ? mem.mobile.trim() : "";
+        sharedTextBuffer = `*श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी, उधवा*\n🙏 *मासिक चंदा रसीद पत्र* 🙏\n\n• CL No: ${receiptCLNo}\n• तारीख: ${formattedDate}\n• दाता का नाम: ${mem.name}\n• गांव/स्थान: ${mem.village}\n• महीना: *${rec.month}*\n• प्राप्त राशि: *₹${rec.amount}/-*\n• संग्रहकर्ता: ${rec.collector || 'समिति'}\n\nधर्म कार्य में आपके अमूल्य सहयोग हेतु धन्यवाद!\n\n_सद्भावना सहित: ठाकुरबारी समिति_`;
+        
+        document.getElementById('receiptModal').style.display = 'flex';
+    }
+
+    function closeReceiptModal() { 
+        document.getElementById('receiptModal').style.display = 'none'; 
+    }
+    
+    function shareOnWhatsApp() { 
+        var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(sharedTextBuffer);
+        if(sharedRecipientMobile !== "") {
+            url = "https://api.whatsapp.com/send?phone=91" + sharedRecipientMobile + "&text=" + encodeURIComponent(sharedTextBuffer);
+        }
+        window.open(url, '_blank'); 
+    }
+
+    function downloadSingleReceiptPDF() {
+        var element = document.getElementById('single-receipt-pdf-area');
+        var receiptId = document.getElementById('m-id').innerText;
+        var opt = {
+            margin:       10,
+            filename:     'Receipt_' + receiptId + '.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+
+    function downloadIDCardPDF() {
+        var element = document.getElementById('single-idcard-pdf-area');
+        var clNo = document.getElementById('card-render-cl').innerText;
+        var opt = {
+            margin:       10,
+            filename:     'ID_Card_' + clNo + '.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+
+    function downloadFullReportPDF() {
+        var records = currentMode === 'chanda' ? appDatabase.members[currentMemberKey].records : appDatabase.kharchList;
+        var titleName = currentMode === 'chanda' ? appDatabase.members[currentMemberKey].name : 'Kharch';
+        if(!records || records.length === 0) return alert('कोई डेटा नहीं है!');
+
+        document.getElementById('print-folder-title').innerText = `📁 विवरण रिपोर्ट: ${titleName}`;
+        var pHead = document.getElementById('print-table-head');
+        var pTable = document.getElementById('print-table-rows'); 
+        pTable.innerHTML = ''; 
+        var total = 0;
+        
+        if (currentMode === 'chanda') {
+            var keys = Object.keys(appDatabase.members);
+            var mIdx = keys.indexOf(currentMemberKey) + 1;
+            
+            pHead.innerHTML = "<th>CL No</th><th>महीना</th><th>कलेक्टर</th><th>राशि</th><th>तारीख</th>";
+            records.forEach(function(rec) {
+                total += rec.amount; var fmtDate = rec.date.split('-').reverse().join('/');
+                pTable.innerHTML += `<tr><td style="border:1px solid #ddd; padding:6px;">CL-${mIdx}</td><td style="border:1px solid #ddd; padding:6px; font-weight:bold;">${rec.month}</td><td style="border:1px solid #ddd; padding:6px;">${rec.collector || "-"}</td><td style="border:1px solid #ddd; padding:6px; font-weight:bold; color:#16a34a;">₹${rec.amount}/-</td><td style="border:1px solid #ddd; padding:6px;">${fmtDate}</td></tr>`;
+            });
+        } else {
+            pHead.innerHTML = "<th>Sl No</th><th>सामग्री / वजह</th><th>खर्चकर्ता</th><th>राशि</th><th>तारीख</th>";
+            records.forEach(function(rec, idx) {
+                total += rec.amount; var fmtDate = rec.date.split('-').reverse().join('/');
+                pTable.innerHTML += `<tr><td style="border:1px solid #ddd; padding:6px;">#${idx+1}</td><td style="border:1px solid #ddd; padding:6px; font-weight:bold;">${rec.name}</td><td style="border:1px solid #ddd; padding:6px;">${rec.kharchBy || "-"}</td><td style="border:1px solid #ddd; padding:6px; font-weight:bold; color:#e53e3e;">₹${rec.amount}/-</td><td style="border:1px solid #ddd; padding:6px;">${fmtDate}</td></tr>`;
+            });
+        }
+        
+        document.getElementById('print-total-box').innerText = `कुल राशि: ₹${total}/-`;
+        
+        var element = document.getElementById('in-app-printable-report');
+        element.style.display = 'block';
+
+        var opt = {
+            margin:       10,
+            filename:     'Report_' + titleName + '.pdf',
+            image:        { type: 'jpeg', quality: 0.95 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().set(opt).from(element).save().then(function(){
+            element.style.display = 'none';
+        });
+    }
+
+    function shareFullFolderOnWhatsApp() {
+        var records = currentMode === 'chanda' ? appDatabase.members[currentMemberKey].records : appDatabase.kharchList;
+        var titleName = currentMode === 'chanda' ? appDatabase.members[currentMemberKey].name : 'Kharch';
+        if(!records || records.length === 0) return alert('कोई डेटा नहीं है!');
+        
+        var txt = `*श्री श्री 108 लक्ष्मी नारायण देव सार्वजनिक ठाकुरबारी, उधवा*\n📊 *चंदा रिकॉर्ड रिपोर्ट: ${titleName}*\n-------------------------------------------\n`;
+        var total = 0;
+        records.forEach(function(rec, idx) {
+            total += rec.amount;
+            var fmtDate = rec.date.split('-').reverse().join('/');
+            if(currentMode === 'chanda') {
+                txt += `${idx + 1}. महीना: *${rec.month}* -> *₹${rec.amount}* (तारीख: ${fmtDate}, कलेक्टर: ${rec.collector})\n`;
+            } else {
+                var spentBy = rec.kharchBy ? ` [द्वारा: ${rec.kharchBy}]` : '';
+                txt += `${idx + 1}. ${rec.name}${spentBy} -> *₹${rec.amount}* (${fmtDate})\n`;
+            }
+        });
+        txt += `-------------------------------------------\n💰 *कुल धनराशि: ₹${total}/-*`;
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(txt), '_blank');
+    }
+</script>
+</body>
+</html>
+    
